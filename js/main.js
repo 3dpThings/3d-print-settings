@@ -5,7 +5,6 @@
 $('lang').addEventListener('change', () => setLang($('lang').value, true));
 const keepSup = () => $('supField').hidden ? '' : $('sName').value;
 const LS_PRINTER = 'p3d.printer';
-let sugList = [];
 let touched = false;
 function setPrinter(id, sv){
   const p = byId(PRINTERS, id); if (!p) return;
@@ -58,27 +57,10 @@ function updateSupNozzle(selectIdeal, val, valT){
   else if (p.mix === 'exp') key = p.brand==='Bambu Lab' ? 'nz.supExpBbl' : 'nz.supExp2';
   $('supNozHint').textContent = T(key, {model:p.model, n:fmtNozzle(n), t:tl});
 }
-function renderSuggestion(){
-  const p = curPrinter(), top = sugList[0];
-  if (!p || !top){ $('sugWhy').textContent = ''; $('sugAlts').innerHTML = ''; return; }
-  const entry = sugList.find(e => e.p.id===p.id);
-  const why = entry && entry.why.length ? entry.why.map(([k,v]) => T(k, v)).join(' · ') : '';
-  if (top.p.id===p.id){
-    $('sugWhy').innerHTML = `<b>${esc(T('sug.printerBest'))}</b>${why ? '<br>' + esc(why) : ''}`;
-    $('sugAlts').innerHTML = '';
-  } else {
-    const tw = top.why.length ? top.why.map(([k,v]) => T(k, v)).join(' · ') : '';
-    $('sugWhy').innerHTML = `${esc(T('sug.printerOther', {model:`${top.p.brand} ${top.p.model}`}))}${tw ? '<br>' + esc(tw) : ''}`;
-    $('sugAlts').innerHTML = `<span>${esc(T('sug.alts'))}</span>` + sugList.slice(0,3).map(e =>
-      `<button type="button" data-pid="${e.p.id}">${esc(e.p.model)}</button>`).join('');
-  }
-}
 function refreshSuggestion(selectIdeal){
   const f = curFil(), t = byId(TYPES, readForm().t);
   if (!f || !t) return;
-  sugList = suggestPrinters(f, t);
   if (curPrinter()){ updateNozzles(selectIdeal); updateSupport(selectIdeal); updateSupNozzle(selectIdeal); updateLayers(selectIdeal); }
-  renderSuggestion();
 }
 /* Live recalculation. A query is saved to history once the selection stays unchanged for a few seconds. */
 let liveTimer = null, histTimer = null;
@@ -103,11 +85,6 @@ function onPrinterPicked(){
 }
 $('pBrand').addEventListener('change', () => { fillPrinterModels($('pBrand').value); onPrinterPicked(); });
 $('pModel').addEventListener('change', onPrinterPicked);
-$('sugAlts').addEventListener('click', ev => {
-  const b = ev.target.closest('button[data-pid]'); if (!b) return;
-  setPrinter(b.dataset.pid, ''); refreshSuggestion(true); savePrinter(); markStale();
-  $('pModel').focus();
-});
 $('fBrand').addEventListener('change', () => { fillFilaments($('fBrand').value); filamentSpec(curFil()); refreshSuggestion(true); markStale(); });
 $('fName').addEventListener('change', () => { filamentSpec(curFil()); refreshSuggestion(true); markStale(); });
 $('types').addEventListener('change', () => { refreshSuggestion(true); markStale(); });

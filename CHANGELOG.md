@@ -5,6 +5,7 @@ All notable changes to this project are listed here. Versions follow [semantic v
 ## [Unreleased]
 
 - Added Catalan (Català) as the tenth language.
+- Removed the "best printer for this filament and part" suggestion and its alternatives: the app now assumes the selected printer is the one you have and only tunes nozzles, layer height, support and settings for it.
 - On the first visit the app opens in the browser's language when it is available (otherwise English); choosing a language in the selector still overrides it and is remembered.
 
 - Added two display styles, Synthwave (80's look: Memphis in light mode, neon synthwave in dark mode) and Monokai (the Sublime Text colour scheme), and two font pairs: 80's (Audiowide, Exo 2, Share Tech Mono) and pixel (Press Start 2P titles, Noto Sans Mono text).

@@ -105,14 +105,6 @@ select:hover{border-color:var(--muted)}
 .combo-list mark{background:none;color:var(--accent);font-weight:600}
 .combo-group{padding:8px 8px 4px;font-family:var(--font-mono);font-size:calc(11px * var(--fs));text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .combo-empty{padding:8px;color:var(--muted);font-size:calc(13px * var(--fs))}
-.sugprinter{display:grid;gap:6px;padding-top:10px;border-top:1px dashed color-mix(in srgb,var(--accent) 45%,transparent)}
-.sugwhy{margin:0;font-size:calc(13px * var(--fs));line-height:1.45}
-.sugwhy b{font-weight:600}
-.alts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:calc(12px * var(--fs));color:var(--muted)}
-.alts:empty{display:none}
-.alts button{font-size:calc(12px * var(--fs));padding:3px 9px;border-radius:999px;border:var(--bw) solid var(--line);background:var(--surface);cursor:pointer}
-.alts button:hover{border-color:var(--ink)}
-.alts button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
 .go{margin:0;border-radius:0 0 var(--radius) var(--radius)}
 .stale{margin:0;padding:10px 12px;border-radius:var(--radius);border:1px dashed var(--warn);background:var(--warn-soft);font-size:calc(13.5px * var(--fs))}
 .sheet.stale{opacity:.55}
