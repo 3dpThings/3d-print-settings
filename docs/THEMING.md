@@ -42,7 +42,7 @@ Keep text contrast at **4.5:1 or more** (7:1 for accessibility-focused styles) a
 ## Adding a font pair
 
 1. Add the families to the Google Fonts `@import` at the top of `css/themes.css`, or self-host them with `@font-face` rules.
-2. Add a `[data-fonts="your-id"]` block that sets `--font-display`, `--font-body` and `--font-mono`. End each list with `var(--cjk)` and a generic family so Chinese, Japanese and Korean still render.
+2. Add a `[data-fonts="your-id"]` block that sets `--font-display`, `--font-body` and `--font-mono`. End each list with `var(--cjk)` and a generic family so Chinese, Japanese and Korean still render. Also set `--p-add:0px` (the default Hyperlegible pair sets it to `1px` to make paragraph text 1 px larger), or a different value if your fonts look small.
 3. Add the pair to `fontPairs` in `js/config.js`.
 
 Fonts are only downloaded when they're used, so extra pairs don't slow down the page for people who don't choose them.

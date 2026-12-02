@@ -158,24 +158,29 @@
 
 /* ---------- Font pairs ----------
    --font-display: headings · --font-body: text · --font-mono: numbers and labels.
+   --p-add: extra size for paragraph text (descriptions, hints, alerts, tips).
    --cjk is appended so Chinese, Japanese and Korean always have glyphs. */
 :root{
   --cjk:"PingFang SC","Hiragino Sans","Hiragino Kaku Gothic ProN","Apple SD Gothic Neo","Microsoft YaHei","Yu Gothic","Malgun Gothic","Noto Sans CJK SC";
 }
-/* Hyperlegible (default): Atkinson Hyperlegible, designed for readers with low vision */
+/* Hyperlegible (default): Atkinson Hyperlegible, designed for readers with low vision.
+   Paragraph text is 1 px larger with this pair (--p-add); the other pairs reset it to 0. */
 :root{
+  --p-add:1px;
   --font-display:"Atkinson Hyperlegible Next",Verdana,"Segoe UI",var(--cjk),sans-serif;
   --font-body:"Atkinson Hyperlegible Next",Verdana,"Segoe UI",var(--cjk),sans-serif;
   --font-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 /* Serif headings: Source Serif 4 for titles, Source Sans 3 for text */
 :root[data-fonts="serif"]{
+  --p-add:0px;
   --font-display:"Source Serif 4",Georgia,"Times New Roman",var(--cjk),serif;
   --font-body:"Source Sans 3","Segoe UI",system-ui,var(--cjk),sans-serif;
   --font-mono:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;
 }
 /* 80's: Audiowide titles, Exo 2 text, Share Tech Mono numbers */
 :root[data-fonts="eighties"]{
+  --p-add:0px;
   --font-display:"Audiowide","Bahnschrift",var(--cjk),sans-serif;
   --font-body:"Exo 2","Segoe UI",system-ui,var(--cjk),sans-serif;
   --font-mono:"Share Tech Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -187,6 +192,7 @@
    text and numbers. The pixel font has very large letters, so font-size-adjust
    brings the titles down to the same visual size as the other pairs. */
 :root[data-fonts="pixel"]{
+  --p-add:0px;
   --font-display:"Press Start 2P",var(--cjk),ui-monospace,monospace;
   --font-body:"Noto Sans Mono",ui-monospace,Menlo,Consolas,var(--cjk),monospace;
   --font-mono:"Noto Sans Mono",ui-monospace,Menlo,Consolas,monospace;
