@@ -2,7 +2,7 @@
 
 Slicer settings for **your exact printer, filament and type of part**, in the browser, with no sign-up.
 
-Pick a printer, a filament (for example *Sunlu PETG* or *Bambu Lab PA6-CF*) and what you're printing (miniature, car part, smooth decor, engineering part…). The app suggests the ideal nozzle, layer height and support material, then calculates temperatures, speeds, cooling, retraction and printer-specific tips. You can export the result for your slicer.
+Pick your printer and what you're printing (miniature, car part, smooth decor, engineering part…). The app suggests a filament, nozzle, layer height and support material, which you can swap for the ones you have (for example *Sunlu PETG* or *Bambu Lab PA6-CF*), then calculates temperatures, speeds, cooling, retraction and printer-specific tips. You can export the result for your slicer.
 
 > **Values are starting points.** They come from manufacturers' data sheets, printer specs and community experience. Always run a temperature tower and a flow test with a new spool, and follow your spool's label if it says otherwise.
 

@@ -49,7 +49,7 @@ T = function(k, v){ if (!(k in EN)) __missing.add(k); return __T(k, v); };
 function __setLang(code, en, d){ EN = en; DICTS.en = en; DICTS[code] = d; DICT = d; LANG = LANGS.find(l => l.code === code) || LANGS[0]; }
 this.__api = {PRINTERS, FILAMENTS, CLASSES, TYPES, SUPPORTS, NOZZLE_TYPES, PRINTER_TIPS, NTYPES, LANGS,
   compute, checks, buildTips, paramGroups, buildTxt, buildOrca, buildOrcaSup, buildPrusa, idealNozzle, idealType, idealSupType,
-  idealLh, lhOptions, lhRange, supportOptions, multiTool, typesAt, detectLang, getMissing: () => [...__missing], setLang: __setLang};`;
+  idealLh, lhOptions, lhRange, supportOptions, multiTool, typesAt, detectLang, idealFilament, filamentFits, getMissing: () => [...__missing], setLang: __setLang};`;
 try { vm.runInContext(src, ctx, {filename: 'engine-bundle.js'}); }
 catch(e){ console.error('The data/engine files failed to load:\n', e); process.exit(1); }
 const A = ctx.__api;
@@ -92,6 +92,16 @@ for (const cls of Object.keys(A.CLASSES)){
   for (const k of [`cls.${cls}`, `mt.${cls}`, c.plate, c.dry]) if (k && !(k in en)) err(`materials.js › ${cls}: i18n key "${k}" missing in en.json`);
 }
 for (const t of A.TYPES) for (const k of ['name','desc','mats']) if (!(`type.${t.id}.${k}` in en)) err(`types.js › ${t.id}: i18n key "type.${t.id}.${k}" missing`);
+for (const t of A.TYPES){
+  if (!Array.isArray(t.fil) || !t.fil.length) err(`types.js › ${t.id}: needs a "fil" list of material classes to suggest`);
+  for (const c of t.fil || []) if (!A.CLASSES[c]) err(`types.js › ${t.id}: "fil" class "${c}" is not in materials.js`);
+  // Every printer should get a suggested filament of the type's own list
+  for (const p of A.PRINTERS){
+    const f = A.idealFilament(p, t, null);
+    if (!f || !A.filamentFits(p, f)) err(`suggest.js › no suitable filament for ${p.model} + ${t.id}`);
+    else if (!(t.fil || []).includes(f.cls)) warn(`suggest.js › ${p.model} + ${t.id}: suggested ${f.name} is not in the type's "fil" list`);
+  }
+}
 for (const [pid, conf] of Object.entries(A.PRINTER_TIPS)){
   if (!A.PRINTERS.some(p => p.id === pid) && !pid.startsWith('_')) warn(`tips.js › PRINTER_TIPS: "${pid}" is not a printer id`);
   if (conf.soak && !(conf.soak in en)) err(`tips.js › ${pid}: soak key "${conf.soak}" missing in en.json`);

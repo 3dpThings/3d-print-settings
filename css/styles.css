@@ -70,13 +70,6 @@ select:hover{border-color:var(--muted)}
 
 .steps{padding:0}
 .step-sec{padding:16px 18px;border-top:var(--bw) solid var(--line)}
-@media (min-width: 980px){
-  /* Printer and filament side by side; print type and suggestions full width */
-  .steps{display:grid;grid-template-columns:1fr 1fr}
-  .steps > .step-sec{grid-column:1 / -1}
-  .steps > .step-sec:nth-child(1){grid-column:1}
-  .steps > .step-sec:nth-child(2){grid-column:2;border-top:0;border-left:var(--bw) solid var(--line)}
-}
 .step-sec:first-child{border-top:0}
 .step-sec h2{margin-bottom:10px}
 .row2.w{grid-template-columns:repeat(2,minmax(0,260px))}
@@ -88,6 +81,12 @@ select:hover{border-color:var(--muted)}
 .sugintro{margin:-4px 0 12px;font-size:calc((13.5px + var(--p-add)) * var(--fs));max-width:70ch}
 .sug-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 24px}
 .sug-grid .seg label{background:var(--surface)}
+.sug-grid .fil-field{grid-column:1 / -1;padding-bottom:10px;margin-bottom:6px;border-bottom:1px dashed color-mix(in srgb,var(--accent) 45%,transparent)}
+.fil-field .row2{margin-top:2px}
+.fil-field .row2 .field{margin-bottom:6px}
+.fil-field > p{margin:0}
+.fil-field > .dry-line{margin-top:6px}
+#fHint .linkbtn{margin:0 0 0 4px;font-family:var(--font-body)}
 .sug-grid select, .sug-grid .combo input{background-color:var(--surface)}
 .combo{position:relative}
 .combo input{width:100%;padding:8px 30px 8px 10px;border:var(--bw) solid var(--line);border-radius:var(--radius);background-color:var(--bg);color:var(--ink);
