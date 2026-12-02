@@ -4,7 +4,7 @@ All notable changes to this project are listed here. Versions follow [semantic v
 
 ## [Unreleased]
 
-- Hyperlegible font pair: paragraph text (descriptions, hints, alerts and tips) is 1 px larger.
+- Paragraph text (descriptions, hints, alerts and tips) is 1 px larger with every font pair, and 2 px larger with Hyperlegible.
 - Monokai is now the default style and Hyperlegible (Atkinson) the default font pair. The old Standard style and the Technical font pair (Chakra Petch + IBM Plex) were removed; anyone who had chosen them gets the new defaults.
 - Synthwave in light mode: the page blocks get a blurred teal neon glow.
 - Added Catalan (Català) as the tenth language.
