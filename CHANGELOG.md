@@ -4,6 +4,8 @@ All notable changes to this project are listed here. Versions follow [semantic v
 
 ## [Unreleased]
 
+- Monokai is now the default style and Hyperlegible (Atkinson) the default font pair. The old Standard style and the Technical font pair (Chakra Petch + IBM Plex) were removed; anyone who had chosen them gets the new defaults.
+- Synthwave in light mode: the page blocks get a blurred teal neon glow.
 - Added Catalan (Català) as the tenth language.
 - Removed the "best printer for this filament and part" suggestion and its alternatives: the app now assumes the selected printer is the one you have and only tunes nozzles, layer height, support and settings for it.
 - On the first visit the app opens in the browser's language when it is available (otherwise English); choosing a language in the selector still overrides it and is remembered.
