@@ -65,26 +65,26 @@ if(s)d.dataset.style=s;if(f)d.dataset.fonts=f}catch(e){}</script>
       </section>
 
       <section class="step-sec">
-        <h2><span><span class="step">02</span><span data-i18n="f.filament"></span></span></h2>
-        <div class="row2 w">
-          <div class="field"><label for="fBrand" data-i18n="f.brand"></label><select id="fBrand"></select></div>
-          <div class="field"><label for="fNameInput" data-i18n="f.material"></label>
-            <div class="combo"><input id="fNameInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fList" autocomplete="off" spellcheck="false"><ul class="combo-list" id="fList" role="listbox" hidden></ul></div>
-            <select id="fName" hidden tabindex="-1" aria-hidden="true"></select></div>
-        </div>
-        <p class="spec-line" id="fSpec"></p>
-        <p class="dry-line" id="fDry" aria-live="polite"></p>
-      </section>
-
-      <section class="step-sec">
-        <h2><span><span class="step">03</span><span id="typeLbl" data-i18n="f.type"></span></span></h2>
+        <h2><span><span class="step">02</span><span id="typeLbl" data-i18n="f.type"></span></span></h2>
         <div class="types" id="types" role="radiogroup" aria-labelledby="typeLbl"></div>
       </section>
 
       <section class="step-sec suggest" aria-labelledby="sugTitle">
-        <h2 id="sugTitle"><span><span class="step">04</span><span data-i18n="f.suggest"></span></span><span class="sugbadge" data-i18n="sug.badge"></span></h2>
+        <h2 id="sugTitle"><span><span class="step">03</span><span data-i18n="f.suggest"></span></span><span class="sugbadge" data-i18n="sug.badge"></span></h2>
         <p class="sugintro" data-i18n="sug.intro"></p>
         <div class="sug-grid">
+          <div class="field fil-field" role="group" aria-labelledby="filLbl">
+            <span class="lbl" id="filLbl" data-i18n="f.filament"></span>
+            <div class="row2 w">
+              <div class="field"><label for="fBrand" data-i18n="f.brand"></label><select id="fBrand"></select></div>
+              <div class="field"><label for="fNameInput" data-i18n="f.material"></label>
+                <div class="combo"><input id="fNameInput" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="fList" autocomplete="off" spellcheck="false"><ul class="combo-list" id="fList" role="listbox" hidden></ul></div>
+                <select id="fName" hidden tabindex="-1" aria-hidden="true"></select></div>
+            </div>
+            <p class="spec-line" id="fSpec"></p>
+            <p class="spec-line" id="fHint"><span id="fHintText"></span> <button type="button" class="linkbtn" id="fUseSug" hidden></button></p>
+            <p class="dry-line" id="fDry" aria-live="polite"></p>
+          </div>
           <div class="field">
             <span class="lbl" id="nozLbl" data-i18n="f.nozzle"></span>
             <div class="seg ntype" id="nozTypes" role="radiogroup" aria-label="Type"></div>

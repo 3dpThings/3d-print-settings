@@ -6,6 +6,30 @@ $('lang').addEventListener('change', () => setLang($('lang').value, true));
 const keepSup = () => $('supField').hidden ? '' : $('sName').value;
 const LS_PRINTER = 'p3d.printer';
 let touched = false;
+/* Filament suggestion: once the user picks a filament or a brand, suggestions stay in that brand. */
+let filByUser = false, filIdeal = null;
+const curType = () => byId(TYPES, readForm().t);
+function showFilament(f){
+  $('fBrand').value = f.brand; fillFilaments(f.brand, f.id); filamentSpec(f);
+}
+/* Best filament of one brand for the printer and print type (for when the user switches brand) */
+function bestOfBrand(p, t, brand){
+  const own = FILAMENTS.filter(f => f.brand === brand);
+  for (const cls of t.fil || []){ const f = own.find(x => x.cls === cls && filamentFits(p, x)); if (f) return f; }
+  return own.find(x => filamentFits(p, x)) || own[0];
+}
+function suggestFilament(){
+  const p = curPrinter(), t = curType(); if (!p || !t) return;
+  showFilament(idealFilament(p, t, filByUser ? $('fBrand').value : null));
+}
+function updateFilHint(){
+  const p = curPrinter(), t = curType(), f = curFil();
+  if (!p || !t || !f){ $('fHintText').textContent = ''; $('fUseSug').hidden = true; return; }
+  filIdeal = idealFilament(p, t, filByUser ? f.brand : null);
+  $('fHintText').textContent = T('fil.hint', {fil:`${brandName(filIdeal.brand)} ${filIdeal.name}`});
+  $('fUseSug').textContent = T('fil.use');
+  $('fUseSug').hidden = filIdeal.id === f.id;
+}
 function setPrinter(id, sv){
   const p = byId(PRINTERS, id); if (!p) return;
   $('pBrand').value = p.brand; fillPrinterModels(p.brand, p.id); printerSpec(p);
@@ -60,6 +84,7 @@ function updateSupNozzle(selectIdeal, val, valT){
 function refreshSuggestion(selectIdeal){
   const f = curFil(), t = byId(TYPES, readForm().t);
   if (!f || !t) return;
+  updateFilHint();
   if (curPrinter()){ updateNozzles(selectIdeal); updateSupport(selectIdeal); updateSupNozzle(selectIdeal); updateLayers(selectIdeal); }
 }
 /* Live recalculation. A query is saved to history once the selection stays unchanged for a few seconds. */
@@ -81,13 +106,19 @@ function markStale(){
 }
 function onPrinterPicked(){
   const p = curPrinter(); if (!p) return;
-  printerSpec(p); refreshSuggestion(true); savePrinter(); markStale();
+  printerSpec(p); suggestFilament(); refreshSuggestion(true); savePrinter(); markStale();
 }
 $('pBrand').addEventListener('change', () => { fillPrinterModels($('pBrand').value); onPrinterPicked(); });
 $('pModel').addEventListener('change', onPrinterPicked);
-$('fBrand').addEventListener('change', () => { fillFilaments($('fBrand').value); filamentSpec(curFil()); refreshSuggestion(true); markStale(); });
-$('fName').addEventListener('change', () => { filamentSpec(curFil()); refreshSuggestion(true); markStale(); });
-$('types').addEventListener('change', () => { refreshSuggestion(true); markStale(); });
+$('fBrand').addEventListener('change', () => {
+  filByUser = true;
+  const p = curPrinter(), t = curType(), b = $('fBrand').value;
+  const f = p && t ? bestOfBrand(p, t, b) : null;
+  fillFilaments(b, f ? f.id : undefined); filamentSpec(curFil()); refreshSuggestion(true); markStale();
+});
+$('fName').addEventListener('change', () => { filByUser = true; filamentSpec(curFil()); refreshSuggestion(true); markStale(); });
+$('fUseSug').addEventListener('click', () => { if (!filIdeal) return; showFilament(filIdeal); refreshSuggestion(true); markStale(); });
+$('types').addEventListener('change', () => { suggestFilament(); refreshSuggestion(true); markStale(); });
 $('nozzles').addEventListener('change', () => { updateSupNozzle(true); updateLayers(true); markStale(); });
 $('lhs').addEventListener('change', markStale);
 $('nozTypes').addEventListener('change', () => { const p = curPrinter(), q = readForm(); updateNozzles(false, q.nt); updateSupNozzle(true); updateLayers(false); markStale(); });
@@ -99,13 +130,12 @@ $('sName').addEventListener('change', syncCombos);
 
 $('form').addEventListener('submit', ev => ev.preventDefault());
 
-const EXAMPLE = {p:'bbl-x2d', f:'bbl-pa6-cf', t:'eng'};
+const EXAMPLE = {p:'bbl-x2d', t:'eng'};
 function initForm(){
   let pid = null;
   try { pid = localStorage.getItem(LS_PRINTER); } catch(e){}
   if (!byId(PRINTERS, pid)) pid = EXAMPLE.p;
-  const f0 = byId(FILAMENTS, EXAMPLE.f);
-  $('fBrand').value = f0.brand; fillFilaments(f0.brand, f0.id); filamentSpec(f0);
+  showFilament(idealFilament(byId(PRINTERS, pid), byId(TYPES, EXAMPLE.t), null));
   setPrinter(pid, '');
   refreshSuggestion(true);
 }
@@ -146,7 +176,7 @@ async function boot(){
     items: (q, toks) => {
       const pool = toks.length ? FILAMENTS : FILAMENTS.filter(f => f.brand === $('fBrand').value);
       return pool.filter(f => matchAll(`${brandName(f.brand)} ${f.name} ${clsLabel(f.cls)} ${CLASSES[f.cls].type}`, toks))
-        .map(f => ({id:f.id, label: f.name, sub: clsLabel(f.cls), group: toks.length ? brandName(f.brand) : null}));
+        .map(f => ({id:f.id, label: f.name + (filIdeal && f.id === filIdeal.id ? ' · ' + T('sup.ideal') : ''), sub: clsLabel(f.cls), group: toks.length ? brandName(f.brand) : null}));
     },
     onPick: it => {
       const f = byId(FILAMENTS, it.id);

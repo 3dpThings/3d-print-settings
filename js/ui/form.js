@@ -1,4 +1,4 @@
-/* Form: state, selects and section 01–04 widgets
+/* Form: state, selects and section 01–03 widgets
    Everything below js/ui touches the DOM. */
 'use strict';
 
