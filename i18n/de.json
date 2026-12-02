@@ -432,6 +432,7 @@
   "f.suggest": "Filament, Düse, Schichthöhe und Stützmaterial",
   "sug.badge": "Vorschlag",
   "sug.intro": "Das sind die idealen Optionen für diesen Drucker und dieses Teil. Ersetze sie durch das Filament, die Düsen und das Stützmaterial, die du hast, oder wähle die gewünschte Schichthöhe: Die Einstellungen werden sofort aktualisiert.",
+  "flow.note": "Die Abschnitte unten aktualisieren sich automatisch, wenn du oben eine Einstellung änderst.",
   "sup.ideal": "ideal",
   "sup.hint.ideal": "Ideale Stütze: {sup}. Wähle eine andere oder „Keins“, wenn du sie nicht hast.",
   "sup.hint.none": "Diese Bauteilart druckt man am besten ohne Stützen.",

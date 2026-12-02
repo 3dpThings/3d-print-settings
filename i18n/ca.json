@@ -432,6 +432,7 @@
   "f.suggest": "Filament, broquet, alçada de capa i suport",
   "sug.badge": "suggeriment",
   "sug.intro": "Són les opcions ideals per a aquesta impressora i peça. Canvia-les pel filament, els broquets i el material de suport que tinguis, o per l'alçada de capa que prefereixis: els paràmetres s'actualitzen a l'instant.",
+  "flow.note": "Les seccions de sota s'actualitzen automàticament quan canvies qualsevol ajust de dalt.",
   "sup.ideal": "ideal",
   "sup.hint.ideal": "Suport ideal: {sup}. Tria'n un altre, o «Cap», si no el tens.",
   "sup.hint.none": "Aquest tipus de peça s'imprimeix millor sense suports.",
