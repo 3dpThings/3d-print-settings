@@ -34,36 +34,51 @@
    --shadow ................... shadow of dropdowns and pop-ups
    ========================================================================== */
 
-@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Audiowide&family=Exo+2:wght@400;500;600;700&family=Share+Tech+Mono&family=Press+Start+2P&family=Noto+Sans+Mono:wght@400;500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=Source+Sans+3:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Atkinson+Hyperlegible+Mono:wght@400;500;600&family=Audiowide&family=Exo+2:wght@400;500;600;700&family=Share+Tech+Mono&family=Press+Start+2P&family=Noto+Sans+Mono:wght@400;500;600&display=swap");
 
-/* ---------- Standard (default) ---------- */
+/* ---------- Monokai (default) ----------
+   Dark: the Monokai colour scheme of Sublime Text (charcoal background,
+   cyan-blue highlights, purple, green, yellow and orange). Light: the same
+   hues darkened for contrast on a cream background. The plain :root block is
+   the default style and sets every variable; the other styles override it. */
 :root{
-  --bg:#eceef1; --surface:#f9fafb; --ink:#14181d; --muted:#586170; --line:#d3d8de;
-  --accent:#c94710; --accent-soft:#fbe5da; --accent-ink:#ffffff; --cool:#2a64a6;
-  --crit:#b42318; --crit-soft:#fde8e6; --warn:#8f5400; --warn-soft:#fcefd5;
-  --info:#285a93; --info-soft:#e4edf8; --ok:#2c7a4b;
-  --fs:1; --lh:1.5; --bw:1px; --focus:var(--accent); --focus-w:2px; --radius:6px;
-  --shadow:0 10px 28px rgba(0,0,0,.14);
+  --bg:#efebe2; --surface:#fbf9f4; --ink:#272822; --muted:#5e594a; --line:#d6cfbf;
+  --accent:#11698a; --accent-soft:#dceff5; --accent-ink:#ffffff; --cool:#11698a;
+  --crit:#b8321a; --crit-soft:#fde7df; --warn:#875c00; --warn-soft:#f8eecb;
+  --info:#6a45c9; --info-soft:#ece6fb; --ok:#3b7a12;
+  --fs:1; --lh:1.5; --bw:1px; --focus:#6a45c9; --focus-w:2px; --radius:4px;
+  --shadow:0 10px 28px rgba(39,40,34,.16);
+  --mk-num:#6a45c9; --mk-label:#3b7a12;
   color-scheme:light;
 }
 :root[data-mode="dark"]{
-  --bg:#111418; --surface:#191d22; --ink:#e6e9ed; --muted:#9aa3ae; --line:#2c333b;
-  --accent:#ff7a3d; --accent-soft:#3a2216; --accent-ink:#1a0d06; --cool:#6ea8ea;
-  --crit:#ff7266; --crit-soft:#3a1714; --warn:#f0b04a; --warn-soft:#352610;
-  --info:#86b5ee; --info-soft:#15263a; --ok:#5cc28a;
-  --shadow:0 10px 28px rgba(0,0,0,.5);
+  --bg:#1e1f1c; --surface:#272822; --ink:#f8f8f2; --muted:#a8a38c; --line:#49483e;
+  --accent:#66d9ef; --accent-soft:#1d3439; --accent-ink:#1e1f1c; --cool:#66d9ef;
+  --crit:#fd971f; --crit-soft:#3a2a16; --warn:#e6db74; --warn-soft:#36341f;
+  --info:#ae81ff; --info-soft:#2c2640; --ok:#a6e22e;
+  --focus:#ae81ff;
+  --shadow:0 10px 28px rgba(0,0,0,.55);
+  --mk-num:#ae81ff; --mk-label:#a6e22e;
   color-scheme:dark;
 }
 /* Without JavaScript the page still follows the system setting */
 @media (prefers-color-scheme: dark){
   :root:not([data-mode]){
-    --bg:#111418; --surface:#191d22; --ink:#e6e9ed; --muted:#9aa3ae; --line:#2c333b;
-    --accent:#ff7a3d; --accent-soft:#3a2216; --accent-ink:#1a0d06; --cool:#6ea8ea;
-    --crit:#ff7266; --crit-soft:#3a1714; --warn:#f0b04a; --warn-soft:#352610;
-    --info:#86b5ee; --info-soft:#15263a; --ok:#5cc28a;
+    --bg:#1e1f1c; --surface:#272822; --ink:#f8f8f2; --muted:#a8a38c; --line:#49483e;
+    --accent:#66d9ef; --accent-soft:#1d3439; --accent-ink:#1e1f1c; --cool:#66d9ef;
+    --crit:#fd971f; --crit-soft:#3a2a16; --warn:#e6db74; --warn-soft:#36341f;
+    --info:#ae81ff; --info-soft:#2c2640; --ok:#a6e22e;
+    --focus:#ae81ff; --shadow:0 10px 28px rgba(0,0,0,.55);
+    --mk-num:#ae81ff; --mk-label:#a6e22e;
     color-scheme:dark;
   }
 }
+/* Monokai extras: a touch of syntax highlighting (purple numbers, green labels)
+   and a temperature scale from cyan to yellow and orange, because the accent
+   here is blue rather than a warm colour. Only for the default style. */
+:root:not([data-style]) .step{color:var(--mk-num)}
+:root:not([data-style]) .types .tm b{color:var(--mk-label)}
+:root:not([data-style]) .track .rail{background:linear-gradient(90deg,var(--cool),var(--warn) 55%,var(--crit))}
 
 /* ---------- High contrast ----------
    Near-black on white (and white on black), stronger borders and accents.
@@ -123,6 +138,13 @@
   --bw:1.5px; --focus:#36e2ec; --focus-w:3px; --radius:10px;
   --shadow:0 0 0 1px rgba(255,79,176,.4), 0 0 22px rgba(255,79,176,.25), 0 12px 30px rgba(0,0,0,.6);
 }
+/* Synthwave light: the blocks glow like neon tubes: the teal of the menu
+   shadow, blurred, with a faint magenta halo */
+:root[data-style="synthwave"][data-mode="light"] .panel,
+:root[data-style="synthwave"][data-mode="light"] .recentbar,
+:root[data-style="synthwave"][data-mode="light"] .tips section{
+  box-shadow:0 0 0 1px rgba(44,207,214,.45), 5px 5px 18px rgba(44,207,214,.6), 0 0 30px rgba(194,0,110,.14);
+}
 /* Synthwave extras: sunset gradient behind the page and neon title in dark mode */
 :root[data-style="synthwave"][data-mode="dark"] body{
   background:linear-gradient(180deg,#130926 0%,#1c0b33 55%,#3a0f45 100%) fixed;
@@ -130,35 +152,6 @@
 :root[data-style="synthwave"][data-mode="dark"] .brand h1 b{
   text-shadow:0 0 6px rgba(255,79,176,.8), 0 0 18px rgba(255,79,176,.45);
 }
-
-/* ---------- Monokai ----------
-   Dark: the Monokai colour scheme of Sublime Text (charcoal background,
-   cyan-blue highlights, purple, green, yellow and orange). Light: the same
-   hues darkened for contrast on a cream background. */
-:root[data-style="monokai"]{
-  --bg:#efebe2; --surface:#fbf9f4; --ink:#272822; --muted:#5e594a; --line:#d6cfbf;
-  --accent:#11698a; --accent-soft:#dceff5; --accent-ink:#ffffff; --cool:#11698a;
-  --crit:#b8321a; --crit-soft:#fde7df; --warn:#875c00; --warn-soft:#f8eecb;
-  --info:#6a45c9; --info-soft:#ece6fb; --ok:#3b7a12;
-  --focus:#6a45c9; --focus-w:2px; --radius:4px;
-  --shadow:0 10px 28px rgba(39,40,34,.16);
-}
-:root[data-style="monokai"][data-mode="dark"]{
-  --bg:#1e1f1c; --surface:#272822; --ink:#f8f8f2; --muted:#a8a38c; --line:#49483e;
-  --accent:#66d9ef; --accent-soft:#1d3439; --accent-ink:#1e1f1c; --cool:#66d9ef;
-  --crit:#fd971f; --crit-soft:#3a2a16; --warn:#e6db74; --warn-soft:#36341f;
-  --info:#ae81ff; --info-soft:#2c2640; --ok:#a6e22e;
-  --focus:#ae81ff; --focus-w:2px; --radius:4px;
-  --shadow:0 10px 28px rgba(0,0,0,.55);
-}
-/* Monokai extras: a touch of syntax highlighting (purple numbers, green labels)
-   and a temperature scale that goes from cyan to yellow and orange, because
-   the accent here is blue rather than a warm colour. */
-:root[data-style="monokai"]{--mk-num:#6a45c9; --mk-label:#3b7a12}
-:root[data-style="monokai"][data-mode="dark"]{--mk-num:#ae81ff; --mk-label:#a6e22e}
-:root[data-style="monokai"] .step{color:var(--mk-num)}
-:root[data-style="monokai"] .types .tm b{color:var(--mk-label)}
-:root[data-style="monokai"] .track .rail{background:linear-gradient(90deg,var(--cool),var(--warn) 55%,var(--crit))}
 
 /* Low vision: underline links and avoid very small labels */
 :root[data-style="lowvision"] a{text-decoration-thickness:2px;text-underline-offset:3px}
@@ -169,28 +162,17 @@
 :root{
   --cjk:"PingFang SC","Hiragino Sans","Hiragino Kaku Gothic ProN","Apple SD Gothic Neo","Microsoft YaHei","Yu Gothic","Malgun Gothic","Noto Sans CJK SC";
 }
-/* Technical (default): Chakra Petch + IBM Plex */
-:root, :root[data-fonts="tech"]{
-  --font-display:"Chakra Petch","Bahnschrift","Segoe UI",var(--cjk),sans-serif;
-  --font-body:"IBM Plex Sans","Segoe UI",system-ui,var(--cjk),sans-serif;
-  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-}
-/* Chakra Petch has no CJK glyphs: those languages use the body font for headings */
-:root:not([data-fonts]):lang(zh-CN), :root:not([data-fonts]):lang(ja), :root:not([data-fonts]):lang(ko),
-:root[data-fonts="tech"]:lang(zh-CN), :root[data-fonts="tech"]:lang(ja), :root[data-fonts="tech"]:lang(ko){
-  --font-display:"IBM Plex Sans","Segoe UI",system-ui,var(--cjk),sans-serif;
+/* Hyperlegible (default): Atkinson Hyperlegible, designed for readers with low vision */
+:root{
+  --font-display:"Atkinson Hyperlegible Next",Verdana,"Segoe UI",var(--cjk),sans-serif;
+  --font-body:"Atkinson Hyperlegible Next",Verdana,"Segoe UI",var(--cjk),sans-serif;
+  --font-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 /* Serif headings: Source Serif 4 for titles, Source Sans 3 for text */
 :root[data-fonts="serif"]{
   --font-display:"Source Serif 4",Georgia,"Times New Roman",var(--cjk),serif;
   --font-body:"Source Sans 3","Segoe UI",system-ui,var(--cjk),sans-serif;
   --font-mono:"Source Code Pro",ui-monospace,Menlo,Consolas,monospace;
-}
-/* Hyperlegible: Atkinson Hyperlegible, designed for readers with low vision */
-:root[data-fonts="legible"]{
-  --font-display:"Atkinson Hyperlegible Next",Verdana,"Segoe UI",var(--cjk),sans-serif;
-  --font-body:"Atkinson Hyperlegible Next",Verdana,"Segoe UI",var(--cjk),sans-serif;
-  --font-mono:"Atkinson Hyperlegible Mono",ui-monospace,Menlo,Consolas,monospace;
 }
 /* 80's: Audiowide titles, Exo 2 text, Share Tech Mono numbers */
 :root[data-fonts="eighties"]{

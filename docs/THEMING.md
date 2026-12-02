@@ -7,26 +7,24 @@ Users choose the mode (system, light or dark), the style and the font pair in th
 | Attribute | Values | Set by |
 |---|---|---|
 | `data-mode` | `light`, `dark` | Mode setting, or the operating system when the mode is *System* |
-| `data-style` | `contrast`, `lowvision`, … (absent for the default style) | Style setting |
-| `data-fonts` | `serif`, `legible`, … (absent for the default pair) | Fonts setting |
+| `data-style` | `contrast`, `lowvision`, `synthwave` (absent for the default style, Monokai) | Style setting |
+| `data-fonts` | `serif`, `eighties`, `pixel` (absent for the default pair, Hyperlegible) | Fonts setting |
 
 ## Built-in styles
 
 | Id | Name | What it changes |
 |---|---|---|
-| `default` | Standard | The original palette. |
+| `monokai` | Monokai (default) | The Monokai colour scheme of Sublime Text: charcoal background with cyan-blue highlights, purple numbers, green labels and yellow/orange alerts in dark mode, and a light version with the same hues darkened for contrast. |
 | `contrast` | High contrast | Near-black on white (white on black in dark mode), darker secondary text, stronger borders and a thicker focus outline. Text meets WCAG AAA contrast (7:1). |
 | `lowvision` | Low vision | Everything in high contrast, plus text 20 % larger, more line spacing, 2 px borders, a 4 px focus outline and a warm, low-glare background in light mode. |
-| `synthwave` | Synthwave | 80's look. Light mode in Memphis style (white panels, hot magenta and teal, hard offset shadows); dark mode in synthwave style (deep purple, neon pink and cyan, sunset gradient and a neon title). |
-| `monokai` | Monokai | The Monokai colour scheme of Sublime Text: charcoal background with cyan-blue highlights, purple numbers, green labels and yellow/orange alerts in dark mode, and a light version with the same hues darkened for contrast. |
+| `synthwave` | Synthwave | 80's look. Light mode in Memphis style (white panels, hot magenta and teal, panels with a blurred teal neon glow); dark mode in synthwave style (deep purple, neon pink and cyan, sunset gradient and a neon title). |
 
 ## Built-in font pairs
 
 | Id | Headings | Text | Numbers and labels |
 |---|---|---|---|
-| `tech` | Chakra Petch | IBM Plex Sans | IBM Plex Mono |
+| `legible` (default) | Atkinson Hyperlegible Next | Atkinson Hyperlegible Next | Atkinson Hyperlegible Mono |
 | `serif` | Source Serif 4 | Source Sans 3 | Source Code Pro |
-| `legible` | Atkinson Hyperlegible Next | Atkinson Hyperlegible Next | Atkinson Hyperlegible Mono |
 | `eighties` | Audiowide | Exo 2 | Share Tech Mono |
 | `pixel` | Press Start 2P | Noto Sans Mono | Noto Sans Mono |
 
