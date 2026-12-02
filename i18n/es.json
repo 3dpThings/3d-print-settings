@@ -432,6 +432,7 @@
   "f.suggest": "Filamento, boquilla, altura de capa y soporte",
   "sug.badge": "sugerencia",
   "sug.intro": "Son las opciones ideales para esta impresora y pieza. Cámbialas por el filamento, las boquillas y el material de soporte que tengas, o por la altura de capa que prefieras: los parámetros se actualizan al instante.",
+  "flow.note": "Las secciones de abajo se actualizan automáticamente al cambiar cualquier ajuste de arriba.",
   "sup.ideal": "ideal",
   "sup.hint.ideal": "Soporte ideal: {sup}. Elige otro, o «Ninguno», si no lo tienes.",
   "sup.hint.none": "Este tipo de pieza se imprime mejor sin soportes.",

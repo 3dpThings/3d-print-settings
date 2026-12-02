@@ -432,6 +432,7 @@
   "f.suggest": "Filament, nozzle, layer height and support",
   "sug.badge": "suggestion",
   "sug.intro": "These are the ideal choices for this printer and part. Swap them for the filament, nozzles and support material you have, or the layer height you prefer: the settings update instantly.",
+  "flow.note": "The sections below update automatically when you change any setting above.",
   "sup.ideal": "ideal",
   "sup.hint.ideal": "Ideal support: {sup}. Choose another one, or “None”, if you don't have it.",
   "sup.hint.none": "This type of part is best printed without supports.",

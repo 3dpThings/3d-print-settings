@@ -432,6 +432,7 @@
   "f.suggest": "Filament, buse, hauteur de couche et support",
   "sug.badge": "suggestion",
   "sug.intro": "Ce sont les choix idéaux pour cette imprimante et cette pièce. Remplacez-les par le filament, les buses et le matériau de support dont vous disposez, ou par la hauteur de couche que vous préférez : les réglages se mettent à jour instantanément.",
+  "flow.note": "Les sections ci-dessous se mettent à jour automatiquement quand vous modifiez un réglage ci-dessus.",
   "sup.ideal": "idéal",
   "sup.hint.ideal": "Support idéal : {sup}. Choisissez-en un autre, ou « Aucun », si vous ne l'avez pas.",
   "sup.hint.none": "Ce type de pièce s'imprime mieux sans supports.",

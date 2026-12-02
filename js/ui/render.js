@@ -28,6 +28,9 @@ function render(q, opts={}){
   const groups = paramGroups(ctx);
   const sheet = $('sheet');
   sheet.hidden = false;
+  const sep = $('flowSep');
+  if (sep.hidden) sep.hidden = false;
+  else { sep.classList.remove('nudge'); void sep.offsetWidth; sep.classList.add('nudge'); }
   const badge = opts.fromHistory ? `<span class="badge">${esc(T('badge.history',{ago:timeAgo(opts.ts)}))}</span>` : '';
   const lvl = l => T('lvl.'+l);
 

@@ -432,6 +432,7 @@
   "f.suggest": "Filamento, ugello, altezza layer e supporto",
   "sug.badge": "suggerimento",
   "sug.intro": "Sono le scelte ideali per questa stampante e questo pezzo. Sostituiscile con il filamento, gli ugelli e il materiale di supporto che hai, o con l'altezza layer che preferisci: i parametri si aggiornano subito.",
+  "flow.note": "Le sezioni qui sotto si aggiornano automaticamente quando cambi un'impostazione qui sopra.",
   "sup.ideal": "ideale",
   "sup.hint.ideal": "Supporto ideale: {sup}. Scegline un altro, o «Nessuno», se non ce l'hai.",
   "sup.hint.none": "Questo tipo di pezzo si stampa meglio senza supporti.",

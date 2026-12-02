@@ -4,6 +4,7 @@ All notable changes to this project are listed here. Versions follow [semantic v
 
 ## [Unreleased]
 
+- A separator with a down chevron between the settings and the results explains that the sections below update when you change anything above; the chevron nudges down on each update (not with reduced motion).
 - New page order: 01 Printer, 02 What you're printing (was "Print type"), 03 Filament, nozzle, layer height and support. The filament is now suggested too, from the print type's best materials that the printer can handle (preferring the printer's own filament brand, or the brand you picked); you can still choose any filament, and a "Use the suggested one" link brings the suggestion back. Changing the printer or the print type updates the suggestions below it.
 - Paragraph text (descriptions, hints, alerts and tips) is 1 px larger with every font pair, and 2 px larger with Hyperlegible.
 - Monokai is now the default style and Hyperlegible (Atkinson) the default font pair. The old Standard style and the Technical font pair (Chakra Petch + IBM Plex) were removed; anyone who had chosen them gets the new defaults.

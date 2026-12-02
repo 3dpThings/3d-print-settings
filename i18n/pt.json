@@ -432,6 +432,7 @@
   "f.suggest": "Filamento, bico, altura de camada e suporte",
   "sug.badge": "sugestão",
   "sug.intro": "São as opções ideais para esta impressora e peça. Troque pelo filamento, pelos bicos e pelo material de suporte que você tem, ou pela altura de camada que preferir: os parâmetros são atualizados na hora.",
+  "flow.note": "As seções abaixo são atualizadas automaticamente quando você altera qualquer ajuste acima.",
   "sup.ideal": "ideal",
   "sup.hint.ideal": "Suporte ideal: {sup}. Escolha outro, ou “Nenhum”, se não tiver.",
   "sup.hint.none": "Este tipo de peça fica melhor sem suportes.",

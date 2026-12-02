@@ -139,6 +139,16 @@ select:hover{border-color:var(--muted)}
 
 /* Results sheet */
 .sheet{display:grid;gap:16px;min-width:0}
+/* Separator between the settings and the results: a chevron and a note that the
+   blocks below follow the settings above. The chevron nudges down on each update. */
+.flow-sep{display:flex;align-items:center;gap:12px;margin:2px 0;color:var(--muted)}
+.flow-sep::before, .flow-sep::after{content:"";flex:1 1 24px;min-width:16px;border-top:2px dashed var(--line)}
+.flow-sep .chev{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 4px var(--accent-soft)}
+.flow-sep .flow-txt{flex:0 1 auto;max-width:46ch;font-size:calc((13px + var(--p-add)) * var(--fs));line-height:1.35}
+.flow-sep.nudge .chev{animation:flow-nudge .6s ease-out}
+@keyframes flow-nudge{0%{transform:translateY(0)}35%{transform:translateY(5px)}100%{transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){ .flow-sep.nudge .chev{animation:none} }
+@media (max-width: 560px){ .flow-sep::before, .flow-sep::after{display:none} }
 .sheet-head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-start}
 .panel.sheet-head h2{display:block;font-size:calc(24px * var(--fs));font-weight:700;line-height:1.15;text-transform:none;letter-spacing:.01em;color:var(--ink);margin:0}
 .sheet-head h2 span{color:var(--muted);font-weight:500}
